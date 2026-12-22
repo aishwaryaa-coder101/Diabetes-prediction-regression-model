@@ -1,0 +1,90 @@
+import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+
+
+
+# In[350]:
+
+
+print(df.columns)
+
+
+
+# In[351]:
+
+
+# Separate features (X) and target variable (y)
+# Separate features (X) and target variable (y)
+features_to_include = ['bmi', 'HbA1c_level', 'blood_glucose_level', 'hypertension', 'heart_disease']
+X = data[features_to_include]  # Features
+y = data['diabetes']  # Target variable
+
+
+# In[352]:
+
+
+import pandas as pd 
+from sklearn.model_selection import train_test_split
+
+
+# In[354]:
+
+
+features_to_include = ['gender', 'age','bmi', 'HbA1c_level', 'blood_glucose_level', 'hypertension', 'heart_disease']
+X = df[features_to_include]  # Features
+y = df['diabetes']  # Target variable
+
+
+# In[355]:
+
+
+X_train, X_test, y_train, y_test = train_test_split(X,y,train_size=0.7)
+
+
+# In[356]:
+
+
+from sklearn.linear_model import LogisticRegression
+model = LogisticRegression()
+
+
+# In[357]:
+
+
+model.fit(X_train, y_train)
+
+
+# In[369]:
+
+
+model.score(X_test, y_test)
+
+
+# In[375]:
+
+
+y_predict=model.predict([[0, 77, 31.7, 6.5, 280, 0, 0]])
+print(y_predict)
+
+
+# In[364]:
+
+
+import seaborn as sns
+x = data['bmi'] 
+y = data['diabetes'] 
+#plot logistic regression curve 
+sns.regplot(x=x, y=y, data=data, logistic=True, ci=None)
+ 
+
+
+# In[365]:
+
+
+x = data['bmi'] 
+y = data['HbA1c_level'] 
+#plot logistic regression curve 
+sns.regplot(x=x, y=y, data=data, logistic=True, ci=None)
